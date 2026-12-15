@@ -50,7 +50,12 @@ def extract():
             domestic,
             year,
             latitude,
-            longitude
+            longitude,
+            -- location columns for the intelligence app (risk index, arrest model);
+            -- COALESCE keeps nulls out of the Pandas -> Spark conversion
+            COALESCE(district, -1)       AS district,
+            COALESCE(ward, -1)           AS ward,
+            COALESCE(community_area, -1) AS community_area
         FROM `bigquery-public-data.chicago_crime.crime`
         WHERE date >= '2020-01-01'
         LIMIT 500000

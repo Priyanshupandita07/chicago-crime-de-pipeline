@@ -1,0 +1,205 @@
+{
+  "train_rows": 300000,
+  "test_rows": 98693,
+  "test_period_start": "2025-03-08",
+  "test_period_end": "2026-06-17",
+  "arrest_rate_train": 0.1342,
+  "arrest_rate_test": 0.1562,
+  "pr_auc_random_baseline": 0.1562,
+  "logistic_regression": {
+    "roc_auc": 0.8343,
+    "pr_auc": 0.5978,
+    "brier": 0.0919,
+    "precision": 0.7604,
+    "recall": 0.3876,
+    "f1": 0.5135
+  },
+  "gradient_boosting_tuned": {
+    "roc_auc": 0.8609,
+    "pr_auc": 0.6449,
+    "brier": 0.0858,
+    "precision": 0.6829,
+    "recall": 0.4879,
+    "f1": 0.5692
+  },
+  "threshold": 0.3,
+  "optuna": {
+    "n_trials": 30,
+    "best_cv_pr_auc": 0.627,
+    "best_params": {
+      "learning_rate": 0.04775,
+      "max_iter": 250,
+      "max_leaf_nodes": 21,
+      "min_samples_leaf": 198,
+      "l2_regularization": 9.17824
+    }
+  },
+  "stability": {
+    "runs": 5,
+    "roc_auc_mean": 0.8608,
+    "pr_auc_mean": 0.6442,
+    "f1_mean": 0.5678,
+    "roc_auc_std": 0.0003,
+    "pr_auc_std": 0.0004,
+    "f1_std": 0.0011,
+    "per_run": [
+      {
+        "seed": 0,
+        "roc_auc": 0.8606,
+        "pr_auc": 0.6441,
+        "brier": 0.0858,
+        "precision": 0.7057,
+        "recall": 0.4738,
+        "f1": 0.567
+      },
+      {
+        "seed": 1,
+        "roc_auc": 0.8608,
+        "pr_auc": 0.6448,
+        "brier": 0.0859,
+        "precision": 0.6838,
+        "recall": 0.4868,
+        "f1": 0.5687
+      },
+      {
+        "seed": 2,
+        "roc_auc": 0.8604,
+        "pr_auc": 0.6439,
+        "brier": 0.0859,
+        "precision": 0.6705,
+        "recall": 0.4938,
+        "f1": 0.5688
+      },
+      {
+        "seed": 3,
+        "roc_auc": 0.8611,
+        "pr_auc": 0.6444,
+        "brier": 0.0858,
+        "precision": 0.6923,
+        "recall": 0.4792,
+        "f1": 0.5664
+      },
+      {
+        "seed": 4,
+        "roc_auc": 0.8612,
+        "pr_auc": 0.6437,
+        "brier": 0.0859,
+        "precision": 0.6832,
+        "recall": 0.4862,
+        "f1": 0.5681
+      }
+    ]
+  },
+  "permutation_importance": [
+    {
+      "feature": "primary_type",
+      "importance": 0.47488,
+      "std": 0.00409
+    },
+    {
+      "feature": "location_description",
+      "importance": 0.11225,
+      "std": 0.00273
+    },
+    {
+      "feature": "is_domestic",
+      "importance": 0.0123,
+      "std": 0.00118
+    },
+    {
+      "feature": "hour",
+      "importance": 0.01009,
+      "std": 0.00141
+    },
+    {
+      "feature": "month",
+      "importance": 0.00254,
+      "std": 0.00087
+    },
+    {
+      "feature": "day_of_week",
+      "importance": 0.00094,
+      "std": 0.00058
+    },
+    {
+      "feature": "is_weekend",
+      "importance": 0.0,
+      "std": 0.0
+    },
+    {
+      "feature": "is_night",
+      "importance": -0.00023,
+      "std": 0.00028
+    }
+  ],
+  "calibration_by_decile": [
+    {
+      "bin": 0,
+      "predicted": 0.007,
+      "actual": 0.0073
+    },
+    {
+      "bin": 1,
+      "predicted": 0.0151,
+      "actual": 0.0179
+    },
+    {
+      "bin": 2,
+      "predicted": 0.0229,
+      "actual": 0.0266
+    },
+    {
+      "bin": 3,
+      "predicted": 0.0294,
+      "actual": 0.0327
+    },
+    {
+      "bin": 4,
+      "predicted": 0.0515,
+      "actual": 0.0589
+    },
+    {
+      "bin": 5,
+      "predicted": 0.0815,
+      "actual": 0.0935
+    },
+    {
+      "bin": 6,
+      "predicted": 0.1198,
+      "actual": 0.1531
+    },
+    {
+      "bin": 7,
+      "predicted": 0.151,
+      "actual": 0.1923
+    },
+    {
+      "bin": 8,
+      "predicted": 0.2191,
+      "actual": 0.2566
+    },
+    {
+      "bin": 9,
+      "predicted": 0.6921,
+      "actual": 0.7234
+    }
+  ],
+  "features": [
+    "primary_type",
+    "location_description",
+    "hour",
+    "month",
+    "day_of_week",
+    "is_weekend",
+    "is_night",
+    "is_domestic"
+  ],
+  "categorical_features": [
+    "primary_type",
+    "location_description"
+  ],
+  "excluded_features": {
+    "description": "can encode the outcome (label leakage)",
+    "community_area": "mostly duplicated by district; kept out to limit noise"
+  }
+}

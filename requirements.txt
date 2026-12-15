@@ -1,10 +1,27 @@
-
+# Pipeline (runs on Dataproc, which already provides PySpark)
 google-cloud-bigquery>=3.0.0
 google-cloud-storage>=2.0.0
 db-dtypes>=1.0.0
-streamlit
-google-genai
-google-cloud-bigquery
 pandas-gbq
-numpy
-matplotlib
+
+# Intelligence app
+pandas>=2.1
+numpy>=1.26
+pyarrow>=14
+scipy>=1.11
+statsmodels>=0.14
+scikit-learn>=1.4
+optuna>=3.6
+duckdb>=1.0
+sqlglot>=25
+streamlit>=1.50
+altair>=5
+matplotlib>=3.8
+seaborn>=0.13
+openpyxl>=3.1
+joblib>=1.3
+requests>=2.31
+python-dotenv>=1.0
+google-genai>=1.0
+pytest>=8
+# optional OpenAI provider: pip install openai
